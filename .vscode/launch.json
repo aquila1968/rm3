@@ -1,0 +1,49 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "nRF Debug XIAO with OpenOCD (attach)",
+            "type": "nrf-debug",
+            "request": "attach",
+            "config": "/Users/adriaan/Documents/nRF/test1/build",
+            "debugServerAddress": "127.1:3333",
+            "gdbPath": "/opt/nordic/ncs/toolchains/97226bad62/opt/zephyr-sdk/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+            "inferiors": [
+                {
+                    "elfFile": "/Users/adriaan/Documents/nRF/test1/build/test1/zephyr/zephyr.elf"
+                }
+            ],
+            "setupCommands": [
+                { "text": "mem 0x00000000 0x001fd000 ro" },
+                { "text": "set mem inaccessible-by-default off" },
+                { "text": "set breakpoint auto-hw on" }
+            ],
+            "postRemoteConnectCommands": [
+                { "text": "monitor reset halt" }
+            ],
+            "logging": "verbose"
+        },
+        {
+            "name": "Debug XIAO with OpenOCD (attach)",
+            "type": "cortex-debug",
+            "request": "attach",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/test1/zephyr/zephyr.elf",
+            "servertype": "external",
+            "showDevDebugOutput": "raw",
+            "gdbTarget": "localhost:3333",
+            "hardwareBreakpoints": {
+                "require": true
+            },
+            "gdbPath": "/opt/nordic/ncs/toolchains/97226bad62/opt/zephyr-sdk/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+            "armToolchainPath": "/opt/nordic/ncs/toolchains/97226bad62/opt/zephyr-sdk/gnu/arm-zephyr-eabi/bin",
+            "toolchainPrefix": "arm-zephyr-eabi",
+            "postAttachCommands": [
+                "monitor reset halt",
+                "mem 0x00000000 0x001fd000 ro",
+                "set mem inaccessible-by-default off",
+                "set breakpoint auto-hw on"
+            ]
+        }
+    ]
+}

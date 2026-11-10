@@ -1,0 +1,19 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start XIAO OpenOCD debug server",
+            "type": "nrf-connect-shell",
+            "command": "west debugserver -d build --runner openocd --openocd /Users/adriaan/.platformio/packages/tool-openocd/bin/openocd --cmd-pre-init \"gdb_memory_map disable\" --cmd-pre-init \"gdb_flash_program disable\"",
+            "cwd": "${workspaceFolder}",
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash XIAO with OpenOCD",
+            "type": "nrf-connect-shell",
+            "command": "west flash -d build --runner openocd --openocd /Users/adriaan/.platformio/packages/tool-openocd/bin/openocd",
+            "cwd": "${workspaceFolder}",
+            "problemMatcher": []
+        }
+    ]
+}

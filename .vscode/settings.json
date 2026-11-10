@@ -1,0 +1,9 @@
+{
+    "nrf-connect.taskBindings": {
+        "flash": [
+            {
+                "taskName": "Flash XIAO with OpenOCD"
+            }
+        ]
+    }
+}

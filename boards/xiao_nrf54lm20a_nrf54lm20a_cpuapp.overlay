@@ -46,6 +46,8 @@
 	pinctrl-names = "default", "sleep";
 
 	lsm6ds3tr_c: lsm6ds3tr-c@6a {
+		/* Initialize in main() once the PMIC rail has settled. */
+		zephyr,deferred-init;
 		compatible = "st,lsm6dsl";
 		reg = <0x6a>;
 		irq-gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>; /* P0.06 for IMU_INT1 */

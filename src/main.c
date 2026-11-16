@@ -3,6 +3,7 @@
 #include <zephyr/drivers/sensor.h>
 #include <zephyr/drivers/regulator.h>
 #include <zephyr/sys/printk.h>
+#include <errno.h>
 
 #define IMU_NODE DT_ALIAS(imu0)
 
@@ -11,12 +12,16 @@ static int enable_imu_power(void)
 {
 #if DT_NODE_EXISTS(DT_NODELABEL(imu_vdd))
     const struct device *imu_vdd_dev = DEVICE_DT_GET(DT_NODELABEL(imu_vdd));
-    if (device_is_ready(imu_vdd_dev)) {
-        regulator_enable(imu_vdd_dev);
-        printk("IMU power rail enabled successfully.\n");
-    } else {
-        printk("Warning: IMU power rail device not ready.\n");
+    if (!device_is_ready(imu_vdd_dev)) {
+        printk("Error: IMU power rail device not ready.\n");
+        return -ENODEV;
     }
+    int ret = regulator_enable(imu_vdd_dev);
+    if (ret < 0) {
+        printk("Failed to enable IMU power rail: %d\n", ret);
+        return ret;
+    }
+    printk("IMU power rail enabled successfully.\n");
 #endif
     return 0;
 }
@@ -26,11 +31,20 @@ int main(void)
     printk("Starting XIAO nRF54LM20A IMU Reader...\n");
 
     /* 1. Turn on power to the sensor */
-    enable_imu_power();
-    k_sleep(K_MSEC(100)); // Give the regulator time to stabilize
+    int ret = enable_imu_power();
+    if (ret < 0) {
+        return ret;
+    }
+    k_sleep(K_MSEC(100)); // Allow the IMU power rail to settle and the sensor to boot. 
 
     /* 2. Bind to the IMU device */
     const struct device *const imu = DEVICE_DT_GET(IMU_NODE);
+
+    ret = device_init(imu);
+    if (ret < 0) {
+        printk("Failed to initialize IMU after power-up: %d\n", ret);
+        return ret;
+    }
 
     if (!device_is_ready(imu)) {
         printk("Error: IMU device not ready! Check app.overlay configurations.\n");
@@ -39,7 +53,7 @@ int main(void)
 
     /* The driver's default ODR is zero (power-down) until configured. */
     const struct sensor_value sampling_rate = { .val1 = 104, .val2 = 0 };
-    int ret = sensor_attr_set(imu, SENSOR_CHAN_ACCEL_XYZ,
+    ret = sensor_attr_set(imu, SENSOR_CHAN_ACCEL_XYZ,
                               SENSOR_ATTR_SAMPLING_FREQUENCY, &sampling_rate);
     if (ret < 0) {
         printk("Failed to start accelerometer: %d\n", ret);

@@ -1,5 +1,5 @@
 /*
- * Device tree overlay for XIAO nRF54LM20A RGB LED PWM demo + IMU.
+ * Device tree overlay for XIAO nRF54LM20A RGB LED PWM demo.
  *
  * PWM20 peripheral is used for RGB LED control:
  *   - Channel 0: P1.22 (Blue LED)  -> pwm_led0
@@ -35,30 +35,5 @@
 		pwm-led0 = &pwm_led0;
 		pwm-led1 = &pwm_led1;
 		pwm-led2 = &pwm_led2;
-		imu0 = &lsm6ds3tr_c;
-	};
-};
-
-/* I2C30 Configuration for the Onboard LSM6DS3TR-C IMU */
-&i2c30 {
-	status = "okay";
-	pinctrl-0 = <&i2c30_default>;
-	pinctrl-names = "default", "sleep";
-
-	lsm6ds3tr_c: lsm6ds3tr-c@6a {
-		/* Initialize in main() once the PMIC rail has settled. */
-		zephyr,deferred-init;
-		compatible = "st,lsm6dsl";
-		reg = <0x6a>;
-		irq-gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>; /* P0.06 for IMU_INT1 */
-	};
-};
-
-&pinctrl {
-	i2c30_default: i2c30_default {
-		group1 {
-			psels = <NRF_PSEL(TWIM_SDA, 0, 8)>, /* P0.08 for IMU_SDA */
-					<NRF_PSEL(TWIM_SCL, 0, 7)>; /* P0.07 for IMU_SCL */
-		};
 	};
 };

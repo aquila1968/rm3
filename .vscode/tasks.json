@@ -25,6 +25,29 @@
             }
         },
         {
+            "label": "Start XIAO OpenOCD debug server for nRF Debug",
+            "type": "nrf-connect-shell",
+            "command": "west debugserver -d build --no-rebuild --domain rm3 --runner openocd --gdb-port 3334 --openocd /Users/adriaan/.platformio/packages/tool-openocd/bin/openocd --cmd-pre-init \"gdb_memory_map disable\" --cmd-pre-init \"gdb_flash_program disable\"",
+            "cwd": "${workspaceFolder}",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "openocd",
+                "pattern": {
+                    "regexp": "^(.+):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "west debugserver: using runner openocd",
+                    "endsPattern": "Listening on port 3334 for gdb connections"
+                }
+            }
+        },
+        {
             "label": "Flash XIAO with OpenOCD",
             "type": "nrf-connect-shell",
             "command": "west flash -d build --runner openocd --openocd /Users/adriaan/.platformio/packages/tool-openocd/bin/openocd",

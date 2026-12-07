@@ -25,6 +25,27 @@
                 "set breakpoint auto-hw on"
             ],
             "postStartSessionCommands": ["continue"]
+        },
+        {
+            "name": "nRF Debug XIAO with OpenOCD (attach)",
+            "type": "nrf-debug",
+            "request": "attach",
+            "preLaunchTask": "Start XIAO OpenOCD debug server for nRF Debug",
+            "config": "${workspaceFolder}/build",
+            "debugServerAddress": "127.1:3334",
+            "inferiors": [
+                {
+                    "elfFile": "${activeConfig}/rm3/zephyr/zephyr.elf"
+                }
+            ],
+            "setupCommands": [
+                { "text": "set breakpoint auto-hw on" }
+            ],
+            "postRemoteConnectCommands": [
+                { "text": "monitor reset halt" },
+                { "text": "mem 0x00000000 0x001fd000 ro" },
+                { "text": "set mem inaccessible-by-default off" }
+            ]
         }
     ]
 }

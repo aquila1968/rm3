@@ -15,8 +15,8 @@
             "hardwareBreakpoints": {
                 "require": true
             },
-            "gdbPath": "/opt/nordic/ncs/toolchains/97226bad62/opt/zephyr-sdk/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
-            "armToolchainPath": "/opt/nordic/ncs/toolchains/97226bad62/opt/zephyr-sdk/gnu/arm-zephyr-eabi/bin",
+            "gdbPath": "/opt/nordic/ncs/toolchains/fa36dcc52a/opt/zephyr-sdk/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+            "armToolchainPath": "/opt/nordic/ncs/toolchains/fa36dcc52a/opt/zephyr-sdk/gnu/arm-zephyr-eabi/bin",
             "toolchainPrefix": "arm-zephyr-eabi",
             "postAttachCommands": [
                 "monitor reset halt",

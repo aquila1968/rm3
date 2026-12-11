@@ -1,0 +1,9 @@
+description: ST LSM6DSK320X IMU accessed through the ST register driver
+compatible: "st,lsm6dsk320x"
+include: spi-device.yaml
+
+properties:
+  int1-gpios:
+    type: phandle-array
+    required: true
+    description: Sensor INT1 output used to signal the FIFO watermark

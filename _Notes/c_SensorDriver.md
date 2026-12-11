@@ -1,5 +1,6 @@
 prompt:
-Add all required configurations, settings and code to add add the driver(s) for the sensor LSM6DSK320X to this project. As there is no Zephyr device driver use the diriver provided by ST: https://github.com/STMicroelectronics/lsm6dsk320x-pid benefit from all (new) capabilities in the sensor. Follow Zephyr and nRF Connect best practices.
+Add all required configurations, settings and code to add add the driver(s) for the sensor LSM6DSK320X to this project. 
+Use pin connection information from b_wiring.md. As there is no Zephyr device driver use the diriver provided by ST: https://github.com/STMicroelectronics/lsm6dsk320x-pid benefit from all (new) capabilities in the sensor. Follow Zephyr and nRF Connect best practices.
 
  8 MHz is the highest hardware-supported SPI (SPIM23) clock on the standard XIAO headers. Configure acordingly.
 
@@ -15,3 +16,5 @@ While the SPI clock speed itself is controlled solely by the MCU, three register
 Create a small application in main.c to test the functionalities of the sensor with output of all aquired data to the serial console (USB) of the XIA baord with printk.
 
 Add lot's of comments to the configuration, settings and code so I it makes it easier for me to undestand the working of all.
+
+If I was not complete in the information provide then ask me.

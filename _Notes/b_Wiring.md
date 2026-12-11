@@ -70,15 +70,9 @@ ST’s schematic cover and footer say MKI256A. Figure 1 identifies MKI257A and s
 
 1. **Check the wiring.** Confirm the connector orientation, common ground, and both 3V3 connections before applying power. Keep SPI jumpers short.
 2. **Check chip select.** Keep CS high between transfers. An optional 10 kΩ pull-up from CS to VDDIO keeps the sensor deselected during XIAO reset. The SPI clock and data lines need no I²C pull-ups.
-3. **Configure Zephyr.** Enable `CONFIG_SPI` and use the board’s `&spi23` pinctrl. For a device at `reg = <0>`, set the following on the SPI bus.
-
-   ```dts
-   cs-gpios = <&gpio1 30 GPIO_ACTIVE_LOW>;
-   ```
-
-   The project currently runs a PWM LED demo and still needs an IMU SPI transaction path.
-
-4. **Verify communication.** Start at about **1 MHz**. Read `WHO_AM_I` at `0x0F` and expect **`0x75`**. Validate the wiring and sensor timing before increasing the clock. The project’s generated devicetree caps SPIM23 at **8 MHz**. [ST register definitions](https://github.com/STMicroelectronics/lsm6dsk320x-pid/blob/main/lsm6dsk320x_reg.h)
+3. **Connect INT1.** The demo uses JP2 pin 14 to D0 for the 16-word FIFO watermark. If the wire is missing, the demo reports a timeout and drains the FIFO periodically.
+4. **Open the USB serial console.** Use 115200 baud on board revision 1.0, which uses the onboard USB-UART bridge. Select board revision 2.0 in the build for native USB CDC ACM. Reset the board after opening the terminal if you want to see the startup message.
+5. **Verify communication.** The demo uses SPIM23 at 8 MHz and expects `WHO_AM_I = 0x75`. A successful startup is followed by raw `XL`, `GY`, `T`, and `HG` readings. `XL`, `GY`, and `HG` each print X, Y, and Z. Low-g, gyroscope, and temperature readings come from the FIFO. High-g is sampled once per drain so the console can keep up.
 
 ## References
 

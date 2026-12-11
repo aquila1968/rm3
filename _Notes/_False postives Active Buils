@@ -1,0 +1,7 @@
+False positive messages in Problems related to drivers not configured in prj.com
+
+The nRF Kconfig log shows why the warning survived the clean. The extension is reading the parent build directory’s sysbuild configuration. Your application configuration in build/rm3 has both CONFIG_PWM=y and CONFIG_PWM_NRFX=y.
+1. Press ⌘⇧P and run nRF Connect: Build Active Configuration to recreate the firmware removed by the clean.
+2. Run nRF Connect: Select Active Build Configuration and choose the rm3 image under build.
+3. Return to main.c to refresh the diagnostic. In View → Output → Kconfig, the active context should now point to build/rm3.
+No change to prj.conf is needed.

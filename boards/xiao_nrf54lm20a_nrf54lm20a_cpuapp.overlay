@@ -1,39 +1,20 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
 /*
- * Device tree overlay for XIAO nRF54LM20A RGB LED PWM demo.
- *
- * PWM20 peripheral is used for RGB LED control:
- *   - Channel 0: P1.22 (Blue LED)  -> pwm_led0
- *   - Channel 1: P1.23 (Red LED)   -> pwm_led1
- *   - Channel 2: P1.24 (Green LED) -> pwm_led2
+ * Primary four-wire SPI on the XIAO header. The board's existing pinctrl
+ * maps SCK to D8/P1.04, MISO to D9/P1.05, and MOSI to D10/P1.06.
  */
-
-&pwm20 {
+&spi23 {
 	status = "okay";
-};
 
-/ {
-	pwmleds {
-		compatible = "pwm-leds";
+	/* CS index 0 is D2/P1.30 and is asserted low. */
+	cs-gpios = <&gpio1 30 GPIO_ACTIVE_LOW>;
 
-		pwm_led0: pwm_led_0 {
-			pwms = <&pwm20 0 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
-			label = "Blue LED";
-		};
-
-		pwm_led1: pwm_led_1 {
-			pwms = <&pwm20 1 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
-			label = "Red LED";
-		};
-
-		pwm_led2: pwm_led_2 {
-			pwms = <&pwm20 2 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
-			label = "Green LED";
-		};
-	};
-
-	aliases {
-		pwm-led0 = &pwm_led0;
-		pwm-led1 = &pwm_led1;
-		pwm-led2 = &pwm_led2;
+	imu: imu@0 {
+		compatible = "st,lsm6dsk320x";
+		reg = <0>;
+		spi-max-frequency = <8000000>;
+		/* STEVAL JP2 pin 14 to D0/P1.00. */
+		int1-gpios = <&gpio1 0 GPIO_ACTIVE_HIGH>;
 	};
 };

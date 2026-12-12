@@ -15,6 +15,6 @@
 		reg = <0>;
 		spi-max-frequency = <8000000>;
 		/* STEVAL JP2 pin 14 to D0/P1.00. */
-		int1-gpios = <&gpio1 0 GPIO_ACTIVE_HIGH>;
+		int1-gpios = <&gpio1 31 GPIO_ACTIVE_HIGH>;
 	};
 };

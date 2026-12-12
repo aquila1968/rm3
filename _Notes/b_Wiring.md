@@ -28,10 +28,10 @@ ST specifies **1.71–3.6 V** for VDD and **1.08–3.6 V** for SPI VDDIO. The ad
 
 | Signal | STEVAL-MKI257A connection | XIAO input     | Use                                          |
 | ------ | ------------------------- | -------------- | -------------------------------------------- |
-| INT1   | JP2 pin 14                | `D0` / `P1.00` | Recommended for FIFO watermark or data ready |
-| INT2   | JP2 pin 15                | `D1` / `P1.31` | Optional second interrupt                    |
+| INT1   | JP2 pin 14                | `D1` / `P1.31` | Recommended for FIFO watermark or data ready |
+| INT2   | JP2 pin 15                | Leave open     | Unused                                       |
 
-D2, D0, and D1 are the project’s proposed assignments. Configure the connected interrupt pins as inputs and match their polarity to the sensor configuration. Active-high push-pull is a starting configuration. Leave both interrupts open if polling. [ST sensor driver](https://github.com/STMicroelectronics/lsm6dsk320x-pid)
+The demo configures D1 as an active-high interrupt input for the sensor’s push-pull INT1 output. Leave INT1 open if polling. [ST sensor driver](https://github.com/STMicroelectronics/lsm6dsk320x-pid)
 
 ## Pins to leave open
 
@@ -70,7 +70,7 @@ ST’s schematic cover and footer say MKI256A. Figure 1 identifies MKI257A and s
 
 1. **Check the wiring.** Confirm the connector orientation, common ground, and both 3V3 connections before applying power. Keep SPI jumpers short.
 2. **Check chip select.** Keep CS high between transfers. An optional 10 kΩ pull-up from CS to VDDIO keeps the sensor deselected during XIAO reset. The SPI clock and data lines need no I²C pull-ups.
-3. **Connect INT1.** The demo uses JP2 pin 14 to D0 for the 16-word FIFO watermark. If the wire is missing, the demo reports a timeout and drains the FIFO periodically.
+3. **Connect INT1.** Wire JP2 pin 14 to D1 for the 16-word FIFO watermark. If the wire is missing, the demo reports a timeout and drains the FIFO periodically.
 4. **Open the USB serial console.** Use 115200 baud on board revision 1.0, which uses the onboard USB-UART bridge. Select board revision 2.0 in the build for native USB CDC ACM. Reset the board after opening the terminal if you want to see the startup message.
 5. **Verify communication.** The demo uses SPIM23 at 8 MHz and expects `WHO_AM_I = 0x75`. A successful startup is followed by raw `XL`, `GY`, `T`, and `HG` readings. `XL`, `GY`, and `HG` each print X, Y, and Z. Low-g, gyroscope, and temperature readings come from the FIFO. High-g is sampled once per drain so the console can keep up.
 
